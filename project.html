@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Js Project</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nosifer&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sonsie+One&display=swap" rel="stylesheet" />
+</head>
+<style>
+  /*-------logo style  ----------------------*/
+  .logo {
+    background-color: lightblue;
+    text-align: center;
+    padding: 20px;
+    margin-top: 10px;
+    font-size: 24px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+      font-family: "Nosifer", cursive;
+    }
+
+    .logoimg {
+      width: 50px;
+      height: 50px;
+      margin-right: 15px;
+      border: 2px solid black;
+      border-radius: 10px;
+      box-shadow: 2px 5px 5px rgb(74, 71, 71);
+    }
+  }
+
+  /* head button style-------------------------------------------- */
+
+  .headbtn {
+    .btn {
+      font-size: 20px;
+      font-weight: bold;
+      color: black;
+      background-color: rgb(241, 237, 10);
+
+      &:hover {
+        color: white;
+        background-color: rgb(8, 118, 121);
+        transform: scale(1.1);
+        transition: 0.3s;
+      }
+    }
+  }
+
+  /* -----------  calculator style  ------------------------------ */
+
+  h1 {
+    font-family: "Sonsie One", system-ui;
+  }
+
+  .main {
+    background-color: rgba(193, 23, 23, 0.183);
+    height: auto;
+    border: 2px solid black;
+    border-radius: 30px;
+
+    .inndiv {
+      height: auto;
+      width: auto;
+      margin: auto;
+      padding: 30px;
+      border-radius: 20px;
+      background-color: white;
+      align-items: center;
+
+      .btn {
+        max-width: 400px;
+        margin: 10px;
+        justify-content: center;
+        box-shadow: 2px 2px 5px gray;
+        background-color: lightblue;
+
+        &:hover {
+          color: white;
+          background-color: rgb(8, 118, 121);
+          transform: scale(1.1);
+          transition: 0.3s;
+        }
+      }
+    }
+
+    #num1,
+    #num2 {
+      width: auto;
+      height: 40px;
+      border: 2px solid rgb(37, 23, 0);
+      border-radius: 10px;
+      margin: 10px;
+    }
+
+    .outdiv {
+      .output {
+        height: auto;
+        max-width: 400px;
+        margin: auto;
+        padding: 20px;
+        border: 2px solid black;
+        border-radius: 20px;
+        background-color: rgba(120, 115, 51, 0.326);
+        box-shadow: 2px 2px 5px gray;
+
+        #result {
+          font-size: 20px;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+
+  /* geometry style--------------------------- */
+
+  .geomain {
+    background-color: rgba(193, 23, 23, 0.183);
+    height: auto;
+    border: 2px solid black;
+    border-radius: 30px;
+  }
+
+  .btn {
+    margin: 10px;
+    justify-content: center;
+    box-shadow: 2px 2px 5px gray;
+    background-color: lightblue;
+
+    &:hover {
+      color: white;
+      background-color: rgb(8, 118, 121);
+      transform: scale(1.1);
+      transition: 0.3s;
+    }
+  }
+
+  .inndiv {
+    height: auto;
+    width: auto;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: white;
+    align-items: center;
+  }
+
+  .geobtn {
+    width: 150px;
+    height: 50px;
+    margin: 10px;
+    justify-content: center;
+    box-shadow: 2px 2px 5px gray;
+    background-color: lightgreen;
+
+    &:hover {
+      color: white;
+      background-color: rgb(8, 118, 121);
+      transform: scale(1.1);
+      transition: 0.3s;
+    }
+  }
+
+  .area {
+    width: auto;
+    font-size: 20px;
+    font-weight: bold;
+    border: 2px solid black;
+    background-color: rgba(231, 225, 133, 0.128);
+    border-radius: 10px;
+  }
+
+  /* Unit style ---------------------------- */
+  .unitbtn .btn {
+    width: 200px;
+    height: 50px;
+    color: black;
+    box-shadow: 2px 2px 5px gray;
+    background-color: rgba(237, 87, 144, 0.669);
+
+    &:hover {
+      background-color: rgb(28, 72, 97);
+      color: white;
+      transform: scale(1.1);
+      transition: 0.3s;
+    }
+  }
+
+  .valdiv {
+    /* width: 300px; */
+    height: 40px;
+    border: 2px solid rgba(127, 141, 87, 0.959);
+    border-radius: 30px;
+    margin: 10px;
+  }
+
+  .convertbtnn .btn {
+    width: 100px;
+    height: 40px;
+    color: black;
+    box-shadow: 2px 2px 5px gray;
+    background-color: lightcoral;
+
+    &:hover {
+      background-color: rgb(28, 72, 97);
+      color: white;
+      transform: scale(1.1);
+      transition: 0.3s;
+    }
+  }
+</style>
+
+<body>
+  <!-- ---------------------------------------------------------------- -->
+  <section class="header">
+    <div class="container">
+      <div class="row">
+        <div class="logo col-12">
+          <img class="logoimg" src="./assets/gold-icon-calculator.jpg" alt="JavaScript Logo" />
+          <h1>CALCIFY..!!</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ---------------------------------------------------- -->
+
+  <div class="container">
+    <div class="row">
+      <div class="headbtn col-12 text-center my-2">
+        <a class="btn btn-primary mt-5 m-2" href="#calculator">Calculator</a>
+        <a class="btn btn-primary mt-5 m-2" href="#geometry">Geometry</a>
+        <a class="btn btn-primary mt-5 m-2" href="#unit-converter">Unit Converter</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- --------------------------------------------- -->
+
+  <div class="container" id="calculator">
+    <div class="row">
+      <div class="main col-12 text-center my-5">
+        <div class="outdiv mt-2">
+          <h1>Simple Calculator</h1>
+          <p>Perform basic arithmetic operations:</p>
+
+          <input type="number" id="num1" placeholder="Enter first number" />
+          <input type="number" id="num2" placeholder="Enter second number" />
+
+          <div class="inndiv mt-2">
+            <button class="btn w-75" onclick="addNumbers()">Addition (+)</button>
+            <button class="btn w-75" onclick="subtractNumbers()">
+              Subtract (-)
+            </button>
+            <button class="btn w-75" onclick="multiplyNumbers()">
+              Multiply (*)
+            </button>
+            <button class="btn w-75" onclick="divideNumbers()">Divide (/)</button>
+          </div>
+
+          <div class="output mt-3 mb-4">
+            <p id="result"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- calculator html end ----------------------------------------------->
+
+  <!-- Geometry html start ------------------------------------------------>
+  <div class="container" id="geometry">
+    <div class="row my-2">
+      <div class="geomain col-12 text-center my-5">
+        <div class="outdiv mt-3">
+          <h1>Geometry Calculator</h1>
+          <p>Select a shape to calculate its area:</p>
+
+          <button id="rec" class="geobtn btn btn-warning mt-2 m-2">
+            Rectangle
+            <!-- area of rectangle = length * width -->
+          </button>
+          <button id="cir" class="geobtn btn btn-warning mt-2 m-2">
+            Circle
+            <!-- area of circle = π * r * r -->
+          </button>
+          <button id="tri" class="geobtn btn btn-warning mt-2 m-2">
+            Triangle
+            <!-- area of triangle = 0.5 * base * height -->
+          </button>
+          <button id="cyl" class="geobtn btn btn-warning mt-2 m-2">
+            Cylinder
+            <!-- surface area of cylinder = 2 * π * radius * (radius + height) -->
+          </button>
+          <button id="sph" class="geobtn btn btn-warning mt-2 m-2">
+            Sphere
+            <!-- surface area of sphere = 4 * π * r * r -->
+          </button>
+        </div>
+
+        <div class="mb-4" id="xyz"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Geometry html end ---------------------------------------------- -->
+
+  <!-- Unit Converter html start -------------------------------------- -->
+
+  <div class="container my-4 mb-5" id="unit-converter">
+    <div class="row">
+      <div class="main col-12 text-center my-4 mb-5">
+        <div class="outdiv mt-3">
+          <h1>Unit Converter</h1>
+          <p>Convert values between different units:</p>
+        </div>
+
+        <section class="Unit">
+          <div class="container">
+            <div class="row">
+              <div class="col-12 text-center my-2">
+                <div class="inndiv">
+                  <input type="number" class="valdiv" id="input-value" placeholder="Enter your value." />
+                </div>
+
+                <div class="unitbtn mt-3">
+                  <button id="len" class="unibtn btn btn-primary m-3">
+                    Length Converter
+                  </button>
+
+                  <button id="wei" class="btn btn-primary m-3">
+                    Weight Converter
+                  </button>
+                  <button id="temp" class="btn btn-primary m-3">
+                    Temperature Converter
+                  </button>
+                  <button id="time" class="btn btn-primary m-3">
+                    Time Converter
+                  </button>
+                </div>
+
+                <div id="area"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unit Converter end --------------------------------------------- -->
+
+  <!-- calculator js start---------------------------------------------- -->
+
+  <script>
+    function addNumbers() {
+      let n1 = document.getElementById("num1").value;
+      let n2 = document.getElementById("num2").value;
+      let sum = Number(n1) + Number(n2);
+      document.getElementById("result").innerText = "Addition is = " + sum;
+    }
+
+    function subtractNumbers() {
+      let n1 = document.getElementById("num1").value;
+      let n2 = document.getElementById("num2").value;
+      let difference = Number(n1) - Number(n2);
+      document.getElementById("result").innerText =
+        "Substraction is = " + difference;
+    }
+
+    function multiplyNumbers() {
+      let n1 = document.getElementById("num1").value;
+      let n2 = document.getElementById("num2").value;
+      let product = Number(n1) * Number(n2);
+      document.getElementById("result").innerText =
+        "Multiplication is = " + product;
+    }
+
+    function divideNumbers() {
+      let n1 = document.getElementById("num1").value;
+      let n2 = document.getElementById("num2").value;
+      let dividation = Number(n1) / Number(n2);
+      document.getElementById("result").innerText =
+        "Dividation is = " + dividation;
+    }
+  </script>
+  <!-- calculator end-------------------------------------- -->
+
+  <!-- Geometry js ------------------------------------------->
+
+  <script>
+    document.getElementById("rec").addEventListener("click", function () {
+      document.getElementById("xyz").innerHTML = `
+          <div class="inndiv mt-5 mb-4">
+            <input type="number" class="mb-3" id="length" placeholder="Enter length" />
+            <input type="number" class="mb-3" id="width" placeholder="Enter width" />
+            <button class="btn w-75 mt-5" onclick="calculateArea()">Calculate The Area Of Rectangle..</button>
+            <p class="area mt-5 text-warning" id="rectArea">Area of Rectangle =  </p>
+          </div>`;
+    });
+    function calculateArea() {
+      let n1 = document.getElementById("length").value;
+      let n2 = document.getElementById("width").value;
+      let area = Number(n1) * Number(n2);
+      document.getElementById("rectArea").innerText =
+        "Area of Rectangle = " + area;
+    }
+
+    document.getElementById("cir").addEventListener("click", function () {
+      document.getElementById("xyz").innerHTML = `
+          <div class="inndiv mt-5">
+            <input type="number" class="mb-3 w-25" id="radius" placeholder="Enter radius" />
+            <button class="btn w-75 mt-5" onclick="calculateCircleArea()">Calculate The Area Of Circle..</button>
+            <p class="area mt-5 text-warning" id="circleArea">Area of Circle =  </p>
+          </div>`;
+    });
+    function calculateCircleArea() {
+      const radius = document.getElementById("radius").value;
+      const area = Math.PI * Math.pow(radius, 2);
+      document.getElementById("circleArea").innerText =
+        "Area of Circle = " + area;
+    }
+
+    document.getElementById("tri").addEventListener("click", function () {
+      document.getElementById("xyz").innerHTML = `
+          <div class="inndiv mt-5">
+            <input type="number" class="mb-3" id="base" placeholder="Enter base" />
+            <input type="number" class="mb-3" id="height" placeholder="Enter height" />
+            <button class="btn w-75 mt-5" onclick="calculateTriangleArea()">Calculate The Area Of Triangle..</button>
+            <p class="area mt-5 text-warning" id="triangleArea">Area of Triangle =  </p>
+          </div>`;
+    });
+    function calculateTriangleArea() {
+      const base = document.getElementById("base").value;
+      const height = document.getElementById("height").value;
+      const area = 0.5 * base * height;
+      document.getElementById("triangleArea").innerText =
+        "Area of Triangle = " + area;
+    }
+
+    document.getElementById("cyl").addEventListener("click", function () {
+      document.getElementById("xyz").innerHTML = `
+          <div class="inndiv mt-5">
+            <input type="number" class="mb-3 " id="radius" placeholder="Enter radius" />
+            <input type="number" class="mb-3 " id="height" placeholder="Enter height" />
+            <button class="btn w-75 mt-5" onclick="calculateCylinderArea()">Calculate The Area Of Cylinder..</button>
+            <p class="area mt-5 text-warning" id="cylinderArea">Surface Area of Cylinder =  </p>
+          </div>`;
+    });
+    function calculateCylinderArea() {
+      const radius = document.getElementById("radius").value;
+      const height = document.getElementById("height").value;
+      const area = 2 * Math.PI * radius * (height + radius);
+      document.getElementById("cylinderArea").innerText =
+        "Surface Area of Cylinder = " + area;
+    }
+
+    document.getElementById("sph").addEventListener("click", function () {
+      document.getElementById("xyz").innerHTML = `
+          <div class="inndiv mt-5">
+            <input type="number" class="mb-3 w-25" id="radius" placeholder="Enter radius" />
+            <button class="btn w-75 mt-5" onclick="calculateSphereArea()">Calculate The Area Of Sphere..</button>
+            <p class="area mt-5 text-warning" id="sphereArea">Surface Area of Sphere =  </p>
+          </div>`;
+    });
+    function calculateSphereArea() {
+      const radius = document.getElementById("radius").value;
+      const area = 4 * Math.PI * Math.pow(radius, 2);
+      document.getElementById("sphereArea").innerText =
+        "Surface Area of Sphere = " + area;
+    }
+  </script>
+
+  <!-- Geometry js end ----------------------------------------->
+  <!-- Unit js start ------------------------------------------->
+  <script>
+    document.getElementById("len").addEventListener("click", function () {
+      document.getElementById("area").innerHTML = `
+
+      <div class="inndiv mt-2">
+          <select class="ab" id="fromUnit">
+            <option value="meter">Meter</option>
+            <option value="kilometer">Kilometer</option>
+            <option value="centimeter">Centimeter</option>
+            <option value="millimeter">Millimeter</option>
+            </select>
+            <select id="toUnit">
+              <option value="meter">Meter</option>
+              <option value="kilometer">Kilometer</option>
+              <option value="centimeter">Centimeter</option>
+              <option value="millimeter">Millimeter</option>
+              </select>
+              <div class="convertbtnn">
+              <button class="btn mt-5" onclick="convertLength()">Convert</button>
+              </div>
+              <p class="area mt-5 text-warning" id="lengthResult">Converted Length =  </p>
+               </div>`;
+    });
+    function convertLength() {
+      let value = parseFloat(document.getElementById("input-value").value);
+      let fromUnit = document.getElementById("fromUnit").value;
+      let toUnit = document.getElementById("toUnit").value;
+
+      const conversionRates = {
+        meter: 1,
+        kilometer: 1000,
+        centimeter: 0.01,
+        millimeter: 0.001,
+      };
+
+      let valueInMeters = value * conversionRates[fromUnit];
+      let convertedValue = valueInMeters / conversionRates[toUnit];
+
+      document.getElementById("lengthResult").innerText =
+        "Converted Length = " + convertedValue + " " + toUnit;
+    }
+    // --------------
+
+    document.getElementById("wei").addEventListener("click", function () {
+      document.getElementById("area").innerHTML = `
+
+      <div class="inndiv mt-2">
+          <select id="fromUnitWeight">
+            <option value="kilogram">Kilogram</option>
+            <option value="gram">Gram</option>
+            </select>
+            <select id="toUnitWeight">
+              <option value="kilogram">Kilogram</option>
+              <option value="gram">Gram</option>
+              </select>
+              <div class="convertbtnn">
+              <button class="btn mt-5" onclick="convertWeight()">Convert</button>
+              </div>
+              <p class="area mt-5 text-warning" id="weightResult">Converted Weight =  </p>
+               </div>`;
+    });
+    function convertWeight() {
+      let value = parseFloat(document.getElementById("input-value").value);
+      let fromUnit = document.getElementById("fromUnitWeight").value;
+      let toUnit = document.getElementById("toUnitWeight").value;
+
+      const conversionRates = {
+        kilogram: 1,
+        gram: 0.001,
+      };
+
+      let valueInKilograms = value * conversionRates[fromUnit];
+      let convertedValue = valueInKilograms / conversionRates[toUnit];
+
+      document.getElementById("weightResult").innerText =
+        "Converted Weight = " + convertedValue + " " + toUnit;
+    }
+    // -------------------------
+
+    document.getElementById("temp").addEventListener("click", function () {
+      document.getElementById("area").innerHTML = `
+
+      <div class="inndiv mt-2">
+          <select id="fromUnitTemp">
+            <option value="celsius">Celsius</option>
+            <option value="fahrenheit">Fahrenheit</option>
+            <option value="kelvin">Kelvin</option>
+            </select>
+            <select id="toUnitTemp">
+              <option value="celsius">Celsius</option>
+              <option value="fahrenheit">Fahrenheit</option>
+              <option value="kelvin">Kelvin</option>
+              </select>
+              <div class="convertbtnn">
+              <button class="btn mt-5" onclick="convertTemperature()">Convert</button>
+              </div>
+              <p class="area mt-5 text-warning" id="tempResult">Converted Temperature =  </p>
+               </div>`;
+    });
+    function convertTemperature() {
+      let value = parseFloat(document.getElementById("input-value").value);
+      let fromUnit = document.getElementById("fromUnitTemp").value;
+      let toUnit = document.getElementById("toUnitTemp").value;
+
+      let tempInCelsius;
+
+      if (fromUnit === "celsius") {
+        tempInCelsius = value;
+      } else if (fromUnit === "fahrenheit") {
+        tempInCelsius = (value - 32) * (5 / 9);
+      } else if (fromUnit === "kelvin") {
+        tempInCelsius = value - 273.15;
+      }
+
+      let convertedValue;
+
+      if (toUnit === "celsius") {
+        convertedValue = tempInCelsius;
+      } else if (toUnit === "fahrenheit") {
+        convertedValue = tempInCelsius * (9 / 5) + 32;
+      } else if (toUnit === "kelvin") {
+        convertedValue = tempInCelsius + 273.15;
+      }
+
+      document.getElementById("tempResult").innerText =
+        "Converted Temperature = " + convertedValue + " " + toUnit;
+    }
+    // -------------------------
+
+    document.getElementById("time").addEventListener("click", function () {
+      document.getElementById("area").innerHTML = `
+
+      <div class="inndiv mt-2">
+          <select id="fromUnitTime">
+            <option value="second">Second</option>
+            <option value="minute">Minute</option>
+            <option value="hour">Hour</option>
+            </select>
+            <select id="toUnitTime">
+              <option value="second">Second</option>
+              <option value="minute">Minute</option>
+              <option value="hour">Hour</option>
+              </select>
+              <div class="convertbtnn">
+              <button class="btn mt-5" onclick="convertTime()">Convert</button>
+              </div>
+              <p class="area mt-5 text-warning" id="timeResult">Converted Time =  </p>
+               </div>`;
+    });
+    function convertTime() {
+      let value = parseFloat(document.getElementById("input-value").value);
+      let fromUnit = document.getElementById("fromUnitTime").value;
+      let toUnit = document.getElementById("toUnitTime").value;
+
+      const conversionRates = {
+        second: 1,
+        minute: 60,
+        hour: 3600,
+      };
+
+      let valueInSeconds = value * conversionRates[fromUnit];
+      let convertedValue = valueInSeconds / conversionRates[toUnit];
+
+      document.getElementById("timeResult").innerText =
+        "Converted Time = " + convertedValue + " " + toUnit;
+    }
+  </script>
+  <!-- Unit js end ---------------------------------------------->
+
+  <!-- --------------------------------------------------------------------------- -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+  <!-- ---------------------------------------------------------------------------- -->
+</body>
+
+</html>
